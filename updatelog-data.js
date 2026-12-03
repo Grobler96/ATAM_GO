@@ -11,7 +11,7 @@
 // Planned work goes in ATAM_PLANNED (no version number until it is built).
 window.ATAM_UPDATES = [
   {
-    v: 'v103', date: '2026-12-03', status: 'built', areas: ['Sales invoices', 'Xero'],
+    v: 'v103', date: '2026-12-03', status: 'live', pr: 91, areas: ['Sales invoices', 'Xero'],
     title: 'Discounts on a DecoNetwork order now appear on the sales invoice',
     summary: 'HH order 637002 had a £3.00 discount in DecoNetwork, but GO built the invoice from the product and delivery lines only, so it came out £3.00 (plus VAT) too high. GO spotted the gap and held the invoice, but a person had to take the discount off by hand. GO now adds a Discount line itself.',
     changes: ['When an invoice comes out more than £1 above the DecoNetwork order total, GO adds a Discount line (a minus figure) so the invoice total matches the order. For 637002 that is a £3.00 discount, taking the invoice from £125.40 to £121.80.', 'The invoice is still held for a person to check and approve. It is shown with a Discount added label and an explanation, and it is never approved automatically.', 'The discount is only added when it is safe to work out: DecoNetwork charged VAT, every line is at 20%, it is the first invoice for the order, and the new total matches DecoNetwork to the penny. Otherwise it is held as before, now with a clear explanation.'],
