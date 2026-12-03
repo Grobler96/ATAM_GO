@@ -117,6 +117,20 @@
             'If they were not, choose Reject. If they were, fix the price in DecoNetwork first, then rebuild this invoice.',
             'If you are unsure, choose Hold and ask Daniel.']
     },
+    discount_check: {
+      chip: 'Total check', cls: 'si-chip-amber',
+      title: 'The invoice comes to more than the DecoNetwork order',
+      why: () => 'This invoice is more than £1 above the order total in DecoNetwork. This is usually a discount on the order that GO could not turn into a line.',
+      fix: ['Open the order in DecoNetwork and look for a discount.',
+            'Add a Discount line below with the amount as a minus figure (or correct the prices), so the total matches DecoNetwork, then approve.']
+    },
+    discount_added: {
+      chip: 'Discount added', cls: 'si-chip-amber',
+      title: 'A discount line was added to match DecoNetwork',
+      why: () => 'DecoNetwork has a discount on this order: its total is lower than the product and delivery lines add up to. GO has added a Discount line below so the invoice matches the order.',
+      fix: ['Check the Discount line is the amount you expect. Open the order in DecoNetwork to compare.',
+            'The total below should now equal the DecoNetwork order total. If it does, approve it. If not, change or remove the Discount line.']
+    },
     own_account: {
       chip: 'Own account needed', cls: 'si-chip-amber',
       title: 'This buyer needs their own Xero account',
