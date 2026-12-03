@@ -11,6 +11,13 @@
 // Planned work goes in ATAM_PLANNED (no version number until it is built).
 window.ATAM_UPDATES = [
   {
+    v: 'v103', date: '2026-12-03', status: 'live', pr: 91, areas: ['Sales invoices', 'Xero'],
+    title: 'Discounts on a DecoNetwork order now appear on the sales invoice',
+    summary: 'HH order 637002 had a £3.00 discount in DecoNetwork, but GO built the invoice from the product and delivery lines only, so it came out £3.00 (plus VAT) too high. GO spotted the gap and held the invoice, but a person had to take the discount off by hand. GO now adds a Discount line itself.',
+    changes: ['When an invoice comes out more than £1 above the DecoNetwork order total, GO adds a Discount line (a minus figure) so the invoice total matches the order. For 637002 that is a £3.00 discount, taking the invoice from £125.40 to £121.80.', 'The invoice is still held for a person to check and approve. It is shown with a Discount added label and an explanation, and it is never approved automatically.', 'The discount is only added when it is safe to work out: DecoNetwork charged VAT, every line is at 20%, it is the first invoice for the order, and the new total matches DecoNetwork to the penny. Otherwise it is held as before, now with a clear explanation.'],
+    watch: 'Open an invoice with the Discount added label and compare the discount with the order in DecoNetwork. If the total still does not match, or a discount shows that should not be there, tell me the order number.'
+  },
+  {
     v: 'v102', date: '2026-11-27', status: 'live', pr: 90, areas: ['Purchase orders'],
     title: 'Split POs tab: no more confusing "needs opening" message when everything is already approved',
     summary: 'Steph could not find the button on PO 876986 (BTC), which said Complete. There was no button because the last bill had already been approved by her, so there was nothing left to press, but the tab said a bill needed opening first. It now says what is really happening.',
