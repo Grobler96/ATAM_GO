@@ -67,6 +67,14 @@
     const d = Number(row.identified_delivery_charge) || 0;
     return d > 0 ? Math.round(d * carriageVatRate(row) * 100) / 100 : 0;
   }
+  // Total quantity under the invoice lines (Steph, 10 Dec 2026). Only when the reader found a quantity on every line that has a price; otherwise nothing is shown rather than a wrong total.
+  function qtyTotalRow(items, cls) {
+    const priced = (items || []).filter(li => li && (Number(li.line_total) || 0) !== 0);
+    if (!priced.length || priced.some(li => !(Number(li.quantity) > 0))) return '';
+    const total = Math.round(priced.reduce((a, li) => a + Number(li.quantity), 0) * 1000) / 1000;
+    return `<div class="${cls}" style="font-weight:600"><span>Total quantity</span><span>${total}</span><span></span>${cls.indexOf('rev-x-line') >= 0 ? '<span></span>' : ''}</div>`;
+  }
+
   // Carriage already on the PO (19 Nov 2026, v96, Steph: BTC 203549328). Some DecoNetwork POs already carry a delivery line (this one: sub total 25.95 includes a 4.95
   // delivery line). The invoice total then equals the PO as it stands, and adding the carriage to the PO side again made it look 4.95 + VAT out. When the invoice
   // total is within GBP 1 or 2% of the PO as it stands, but NOT within that of the PO plus carriage and its VAT, the carriage is treated as already on the PO.
@@ -965,7 +973,7 @@
       if (items.length) {
         lineItemsHtml = items.map(li =>
           `<div class="rev-li-row"><span>${escHtml(li.description || '')}</span><span>${li.quantity || ''} × ${fmtMoney(li.unit_price)}</span><span>${fmtMoney(li.line_total)}</span></div>`
-        ).join('');
+        ).join('') + qtyTotalRow(items, 'rev-li-row');
       }
     } catch (e) { /* ignore malformed line items */ }
 
@@ -1047,6 +1055,7 @@
           <div class="rev-x-lines">
             <div class="rev-x-line rev-x-ro rev-x-head"><span>Description</span><span>Qty</span><span>Price</span><span>Total</span></div>
             ${items.map(li => `<div class="rev-x-line rev-x-ro"><span>${escHtml(li.description || '')}</span><span>${escHtml(li.quantity ?? '')}</span><span>${li.unit_price != null ? fmtMoney(li.unit_price) : ''}</span><span>${li.line_total != null ? fmtMoney(li.line_total) : ''}</span></div>`).join('')}
+            ${qtyTotalRow(items, 'rev-x-line rev-x-ro')}
           </div>`;
       }
     } catch (e) { /* ignore malformed line items */ }

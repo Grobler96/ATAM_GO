@@ -211,10 +211,12 @@
   // Net, VAT and the tax types in use. Xero works out VAT per line and rounds each line, so we do the same.
   // Lines that carry no money (the delivery-address line) are ignored when deciding whether VAT is mixed.
   function summarise(lines) {
-    let net = 0, vat = 0;
+    let net = 0, vat = 0, items = 0;
     const money = {}, all = {};
     (lines || []).forEach(l => {
       const amt = lineAmt(l.qty, l.unit_price);
+      // Total quantity (Steph, 10 Dec 2026): goods only, so shipping, the address line and minus (discount) lines do not count.
+      if (l.kind !== 'shipping' && l.kind !== 'address' && num(l.unit_price) >= 0) items += num(l.qty);
       const t = taxOf(l);
       net += amt;
       vat += round2(amt * taxMeta(t).rate);
@@ -222,7 +224,7 @@
       if (amt !== 0) money[t] = true;
     });
     const types = Object.keys(Object.keys(money).length ? money : all);
-    return { net: round2(net), vat: round2(vat), types: types };
+    return { net: round2(net), vat: round2(vat), types: types, items: Math.round(items * 1000) / 1000 };
   }
   function shipCountryCode(row) {
     const m = String(row.shipping_address || '').match(/,\s*([A-Z]{2}(?:-[A-Z0-9]{2,3})?)\s*$/);
@@ -504,7 +506,8 @@
 
   function totalsHtml(sum) {
     const label = sum.types.length > 1 ? 'VAT (mixed rates, calculated by Xero)' : taxMeta(sum.types[0] || DEFAULT_TAX).total;
-    return `<div class="si-tot-row"><span>Net</span><b data-role="net">${fmtMoney(sum.net)}</b></div>
+    return `<div class="si-tot-row"><span>Total quantity</span><b data-role="qty">${sum.items}</b></div>
+      <div class="si-tot-row"><span>Net</span><b data-role="net">${fmtMoney(sum.net)}</b></div>
       <div class="si-tot-row"><span data-role="vat-label">${esc(label)}</span><b data-role="vat">${fmtMoney(sum.vat)}</b></div>
       <div class="si-tot-row si-tot-grand"><span>Total</span><b data-role="gross">${fmtMoney(round2(sum.net + sum.vat))}</b></div>`;
   }
@@ -660,7 +663,7 @@
       const q = parseFloat(el.querySelector('.si-l-qty').value) || 0;
       const p = parseFloat(el.querySelector('.si-l-price').value) || 0;
       const v = el.querySelector('.si-l-vat');
-      lines.push({ qty: q, unit_price: p, tax_type: v ? v.value : DEFAULT_TAX });
+      lines.push({ qty: q, unit_price: p, kind: el.getAttribute('data-kind'), tax_type: v ? v.value : DEFAULT_TAX });
       el.querySelector('.si-l-total').textContent = fmtMoney(lineAmt(q, p));
     });
     const t = card.querySelector('[data-role="totals"]');

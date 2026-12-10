@@ -11,6 +11,13 @@
 // Planned work goes in ATAM_PLANNED (no version number until it is built).
 window.ATAM_UPDATES = [
   {
+    v: 'v104', date: '2026-12-10', status: 'built', areas: ['Sales invoices', 'Purchase orders'],
+    title: 'Total quantity shown under the invoice lines',
+    summary: 'Steph asked for a total of the Qty column at the bottom, on both sales and purchases, so she does not have to add the quantities up by hand.',
+    changes: ['Sales invoices: a Total quantity line now sits above Net under the lines. It counts the goods only (not delivery, the address line or a discount) and updates as quantities are edited.', 'Purchase Order Review: a Total quantity line now sits under the lines read from the invoice. It only shows when a quantity was read on every priced line, so it is never a wrong number.'],
+    watch: 'Open a sales invoice and add up the quantities yourself: the total should match. If a supplier invoice shows no total, the quantities were not read from it.'
+  },
+  {
     v: 'v103', date: '2026-12-03', status: 'live', pr: 91, areas: ['Sales invoices', 'Xero'],
     title: 'Discounts on a DecoNetwork order now appear on the sales invoice',
     summary: 'HH order 637002 had a £3.00 discount in DecoNetwork, but GO built the invoice from the product and delivery lines only, so it came out £3.00 (plus VAT) too high. GO spotted the gap and held the invoice, but a person had to take the discount off by hand. GO now adds a Discount line itself.',
