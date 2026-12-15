@@ -11,6 +11,13 @@
 // Planned work goes in ATAM_PLANNED (no version number until it is built).
 window.ATAM_UPDATES = [
   {
+    v: 'v105', date: '2026-12-15', status: 'built', areas: ['Look and feel'],
+    title: 'Christmas theme',
+    summary: 'A Christmas look for ATAM GO, for fun. It changes how the pages look only: no data, login or buttons are touched.',
+    changes: ['A red Merry Christmas banner across the top of every page, with a live countdown to 25 December and a penguin in a Santa hat in each corner (the penguins are hidden on phones).', 'Snow falling over the page, and Santa on his sleigh flying across every minute or so. Neither can ever block a click.', 'Snow on the top edge of the cards.', 'A Christmas button in the top bar (On / Off). It is on for everyone by default, and your choice is remembered on that device. Snow and Santa do not show if your device is set to reduce motion, or when printing.'],
+    watch: 'If a page looks odd or something is hard to click, press the Christmas button in the top bar to turn it off and tell Oliver which page it was.'
+  },
+  {
     v: 'v103', date: '2026-12-03', status: 'live', pr: 91, areas: ['Sales invoices', 'Xero'],
     title: 'Discounts on a DecoNetwork order now appear on the sales invoice',
     summary: 'HH order 637002 had a £3.00 discount in DecoNetwork, but GO built the invoice from the product and delivery lines only, so it came out £3.00 (plus VAT) too high. GO spotted the gap and held the invoice, but a person had to take the discount off by hand. GO now adds a Discount line itself.',
