@@ -11,7 +11,7 @@
 // Planned work goes in ATAM_PLANNED (no version number until it is built).
 window.ATAM_UPDATES = [
   {
-    v: 'v105', date: '2026-12-15', status: 'built', areas: ['Look and feel'],
+    v: 'v105', date: '2026-12-15', status: 'live', pr: 93, areas: ['Look and feel'],
     title: 'Christmas theme',
     summary: 'A Christmas look for ATAM GO, for fun. It changes how the pages look only: no data, login or buttons are touched.',
     changes: ['A red Merry Christmas banner across the top of every page, with a live countdown to 25 December and a penguin in a Santa hat in each corner (the penguins are hidden on phones).', 'Snow falling over the page, and Santa on his sleigh flying across every minute or so. Neither can ever block a click.', 'Snow on the top edge of the cards.', 'A Christmas button in the top bar (On / Off). It is on for everyone by default, and your choice is remembered on that device. Snow and Santa do not show if your device is set to reduce motion, or when printing.'],
