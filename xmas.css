@@ -1,0 +1,64 @@
+/* ATAM GO: Christmas theme (see xmas.js). Visual only: nothing here takes a click.
+   The card snow uses ::before, not ::after, because GO's glass look already uses ::after on .panel and .kpi-card (the cursor light)
+   and .kpi-card::before is the coloured top line. Cards clip their contents (overflow: hidden), so the snow sits inside the top edge. */
+
+/* Banner: spans the top of the main column (undoes the page padding: 28px, 16px on small screens) */
+.xmas-banner {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin: -28px -28px 22px; padding: 7px 16px; min-height: 50px;
+  position: relative; color: #fff; text-align: center;
+  background: linear-gradient(90deg, #8f0f1c, #c1121f 35%, #c1121f 65%, #8f0f1c);
+  border-bottom: 3px solid transparent;
+  border-image: repeating-linear-gradient(90deg, #15803d 0 18px, #fff 18px 24px, #c1121f 24px 42px, #fff 42px 48px) 1;
+}
+.xmas-title {
+  font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400;
+  font-size: 22px; letter-spacing: .02em; text-shadow: 0 1px 6px rgba(0, 0, 0, .35);
+}
+.xmas-count {
+  font-variant-numeric: tabular-nums; font-size: 13px; white-space: nowrap;
+  background: rgba(0, 0, 0, .28); padding: 3px 10px; border-radius: 999px;
+}
+.xmas-tree { font-size: 16px; }
+
+/* Top bar button */
+.xmas-toggle.on { border-color: #15803d; box-shadow: 0 0 0 1px rgba(21, 128, 61, .5) inset, 0 12px 28px rgba(0, 0, 0, .22); }
+
+/* Penguins in Santa hats, one in each corner */
+.xmas-penguin { position: absolute; bottom: -3px; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+.xmas-penguin.left { left: 14px; }
+.xmas-penguin.right { right: 14px; transform: scaleX(-1); }
+.xmas-sway { transform-origin: 50% 95%; animation: xmas-sway 3.2s ease-in-out infinite; }
+.xmas-penguin.right .xmas-sway { animation-delay: -1.6s; }
+@keyframes xmas-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+/* Santa: fixed, above the page, can never be clicked */
+.xmas-santa { position: fixed; left: 0; top: 20vh; z-index: 9999; pointer-events: none; width: 220px; animation: xmas-fly 16s linear forwards; will-change: transform; }
+.xmas-santa.rtl { animation-name: xmas-fly-rtl; }
+.xmas-santa:not(.rtl) .xmas-bob svg { transform: scaleX(-1); }
+.xmas-bob { animation: xmas-bob 2.4s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+@keyframes xmas-fly { from { transform: translateX(-260px); } to { transform: translateX(calc(100vw + 40px)); } }
+@keyframes xmas-fly-rtl { from { transform: translateX(calc(100vw + 40px)); } to { transform: translateX(-260px); } }
+@keyframes xmas-bob { 0%, 100% { translate: 0 0; rotate: -2deg; } 50% { translate: 0 -14px; rotate: 2deg; } }
+
+/* Snow */
+.xmas-snow { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 55; pointer-events: none; }
+
+/* Snow on the top edge of cards (only while the theme is on). Not on anything inside a drawer, modal, dialog, popover or menu. */
+html[data-xmas='on'] .panel,
+html[data-xmas='on'] .kpi-card { position: relative; }
+html[data-xmas='on'] .panel::before,
+html[data-xmas='on'] .kpi-card::before {
+  content: ''; position: absolute; z-index: 2; pointer-events: none;
+  top: 0; left: 16px; right: 16px; height: 14px; bottom: auto; border-radius: 0; opacity: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='74' height='14' viewBox='0 0 74 14'%3E%3Cpath d='M0 14 V9 C5 9 6 4 13 4 C20 4 20 9 28 9 C34 9 35 2 43 2 C51 2 50 8 58 8 C65 8 66 5 74 5 V14 Z' fill='%23f4f9ff'/%3E%3Cpath d='M0 14 V12 C8 12 10 8 18 8 C26 8 28 12 36 12 C44 12 46 9 54 9 C62 9 66 12 74 12 V14 Z' fill='%23cfe0f2'/%3E%3C/svg%3E") 0 100% / 74px 14px repeat-x;
+  filter: drop-shadow(0 -1px 2px rgba(255, 255, 255, .18));
+}
+html[data-xmas='on'] .kpi-card::before { left: 12px; right: 12px; height: 10px; background-size: 53px 10px; }
+html[data-xmas='on'] :is(.modal-card, [role='dialog'], [class*='drawer'], [class*='modal'], [class*='popover'], [class*='menu']) :is(.panel, .kpi-card)::before { background-image: none; }
+
+@media (max-width: 900px) { .xmas-banner { margin: -16px -16px 16px; } }
+@media (max-width: 720px) { .xmas-title { font-size: 18px; } .xmas-count { font-size: 12px; } .xmas-tree { display: none; } }
+@media (max-width: 700px) { .xmas-penguin { display: none; } .xmas-snow { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .xmas-santa, .xmas-snow { display: none; } .xmas-sway { animation: none; } }
+@media print { .xmas-snow, .xmas-santa, .xmas-penguin { display: none; } }
