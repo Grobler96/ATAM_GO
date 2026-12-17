@@ -11,6 +11,13 @@
 // Planned work goes in ATAM_PLANNED (no version number until it is built).
 window.ATAM_UPDATES = [
   {
+    v: 'v106', date: '2026-12-17', status: 'live', pr: 94, areas: ['Automation', 'New customers'],
+    title: 'Fixed the nightly new-customers step that failed three nights running',
+    summary: 'The 3am customer update emailed a "workflow failed" alert on 15, 16 and 17 December. The last step, which adds new customers and picks an owner for customers who have none, had grown too slow and the database cancelled it after about 9 seconds. It now takes about half a second.',
+    changes: ['The step that finds an owner for customers without one no longer re-checks every order for every customer. Same answer, far quicker (over 9 seconds down to about 0.5 seconds).', 'Nothing on the site changes. The failure only stopped the new-customers list being topped up each night, so no data was lost and the next night catches up.'],
+    watch: 'Check there is no "Sync customer reorder metrics" failure email on the morning after this goes in. If one comes, forward it to me.'
+  },
+  {
     v: 'v105', date: '2026-12-15', status: 'live', pr: 93, areas: ['Look and feel'],
     title: 'Christmas theme',
     summary: 'A Christmas look for ATAM GO, for fun. It changes how the pages look only: no data, login or buttons are touched.',
