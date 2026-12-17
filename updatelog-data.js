@@ -11,6 +11,13 @@
 // Planned work goes in ATAM_PLANNED (no version number until it is built).
 window.ATAM_UPDATES = [
   {
+    v: 'v107', date: '2026-12-17', status: 'live', pr: 95, areas: ['Customer spend', 'New customers', 'Speed'],
+    title: 'Customer spend (and other tabs) failing to load: fixed',
+    summary: 'The Customer spend tab would not load. The cause was another tab: the New customers list took about 10 seconds to load every time anyone opened ATAM GO, and it used up the database so much that Customer spend, which loads at the same moment, was cancelled for taking too long. The New customers list now loads in a fraction of a second.',
+    changes: ['The New customers list no longer re-checks every quote for every customer. Same customers, same quotes, same numbers (checked row for row), about 230 times faster (10 seconds down to 0.04 seconds).', 'Customer spend itself was not changed. It loads in well under a second when the database is not busy.'],
+    watch: 'Open Customer spend straight after opening the site. If it still shows an error, tell me roughly what time you tried.'
+  },
+  {
     v: 'v106', date: '2026-12-17', status: 'live', pr: 94, areas: ['Automation', 'New customers'],
     title: 'Fixed the nightly new-customers step that failed three nights running',
     summary: 'The 3am customer update emailed a "workflow failed" alert on 15, 16 and 17 December. The last step, which adds new customers and picks an owner for customers who have none, had grown too slow and the database cancelled it after about 9 seconds. It now takes about half a second.',
