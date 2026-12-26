@@ -11,6 +11,13 @@
 // Planned work goes in ATAM_PLANNED (no version number until it is built).
 window.ATAM_UPDATES = [
   {
+    v: 'v108', date: '2026-12-26', status: 'built', areas: ['Look and feel'],
+    title: 'Christmas theme taken down',
+    summary: 'Christmas is over, so the red banner, snow, penguins and Santa have gone from every page.',
+    changes: ['The banner and its countdown are gone, so every page starts a little higher up the screen.', 'The Christmas On / Off button has gone from the top bar.', 'Nothing else changes: no data, login or other buttons are touched.'],
+    watch: 'If you still see snow, refresh the page. It can take about 10 minutes for the old version to clear.'
+  },
+  {
     v: 'v107', date: '2026-12-17', status: 'live', pr: 95, areas: ['Customer spend', 'New customers', 'Speed'],
     title: 'Customer spend (and other tabs) failing to load: fixed',
     summary: 'The Customer spend tab would not load. The cause was another tab: the New customers list took about 10 seconds to load every time anyone opened ATAM GO, and it used up the database so much that Customer spend, which loads at the same moment, was cancelled for taking too long. The New customers list now loads in a fraction of a second.',
