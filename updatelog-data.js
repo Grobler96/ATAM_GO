@@ -11,7 +11,7 @@
 // Planned work goes in ATAM_PLANNED (no version number until it is built).
 window.ATAM_UPDATES = [
   {
-    v: 'v108', date: '2026-12-26', status: 'built', areas: ['Look and feel'],
+    v: 'v108', date: '2026-12-26', status: 'live', pr: 96, areas: ['Look and feel'],
     title: 'Christmas theme taken down',
     summary: 'Christmas is over, so the red banner, snow, penguins and Santa have gone from every page.',
     changes: ['The banner and its countdown are gone, so every page starts a little higher up the screen.', 'The Christmas On / Off button has gone from the top bar.', 'Nothing else changes: no data, login or other buttons are touched.'],
