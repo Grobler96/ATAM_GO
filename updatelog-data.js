@@ -11,6 +11,13 @@
 // Planned work goes in ATAM_PLANNED (no version number until it is built).
 window.ATAM_UPDATES = [
   {
+    v: 'v109', date: '2026-12-26', status: 'live', pr: 97, areas: ['Look and feel'],
+    title: 'New Year countdown, sewn in thread',
+    summary: 'The Overview and Today headings now sit on a night sky with embroidered fireworks and a gold countdown to 2027. It takes itself down after 5 January.',
+    changes: ['Each firework is one of the last orders sent. A bigger order makes a bigger firework.', 'One firework at a time comes unstitched and is sewn again. On the hour they all go off together, and every quarter of an hour on New Year\'s Eve.', 'The strip of numbers at the top has a gold firework button. Press it to see the countdown full size, or to turn the whole look off on that device.', 'Pressing a button gives a few small gold stitches, and a quick pointer leaves a gold thread.', 'At midnight the last ten seconds and the fireworks open by themselves, but only on a screen nobody has touched for a minute. Any key closes them.', 'The Team board wall screen shows the countdown on New Year\'s Eve and New Year\'s Day.', 'On 4 and 5 January, 2026 in stitches shows how many garments went out each month. It opens by itself once on each device.', 'It never takes a click. It holds still while you type, and goes still by itself on a computer that struggles. No data, login or other buttons are changed.'],
+    watch: 'If a computer feels slower, press the gold firework at the top and choose Turn this off on this device, then say which computer it was.'
+  },
+  {
     v: 'v108', date: '2026-12-26', status: 'live', pr: 96, areas: ['Look and feel'],
     title: 'Christmas theme taken down',
     summary: 'Christmas is over, so the red banner, snow, penguins and Santa have gone from every page.',
