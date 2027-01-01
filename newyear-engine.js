@@ -402,7 +402,7 @@ function startNewYear(host) {
             void open('count');
         if (showing && kind === 'count' && l.s <= 0)
             note.textContent = 'Happy New Year. Any key takes you back.';
-        if (Date.now() >= LOOK_BACK && skyEl && seen && !showing && !yearShown() && !windowOpen() && T() - touched > 1200)
+        if (Date.now() >= LOOK_BACK && skyEl && seen && !showing && !document.documentElement.dataset.hny && !yearShown() && !windowOpen() && T() - touched > 1200)
             void open('year');
         if (!showing && skyEl && seen) {
             if (mayMove())

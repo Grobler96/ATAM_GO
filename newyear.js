@@ -73,7 +73,7 @@
     button = document.createElement('button'); button.type = 'button'; button.className = 'ny-clock'; button.setAttribute('aria-label', 'New Year countdown'); bar.insertBefore(button, bar.querySelector('.atam-live'));
     cloth = document.createElement('div'); cloth.className = 'ny-cloth'; cloth.setAttribute('aria-hidden', 'true');
     place();
-    const s = document.createElement('script'); s.src = 'newyear-engine.js?v=20261226';
+    const s = document.createElement('script'); s.src = 'newyear-engine.js?v=20270101';
     s.onload = () => {
       engine = window.startNewYear({ key: KEY, font: 'newyear-lettering.woff2', switchTo, over, loadYear });
       engine.clock(button); if (cloth.parentElement) engine.sky(cloth); apply();
