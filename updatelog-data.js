@@ -11,7 +11,7 @@
 // Planned work goes in ATAM_PLANNED (no version number until it is built).
 window.ATAM_UPDATES = [
   {
-    v: 'v110', date: '2027-01-01', status: 'built', pr: 98, areas: ['Look and feel'],
+    v: 'v110', date: '2027-01-01', status: 'live', pr: 98, areas: ['Look and feel'],
     title: 'Happy New Year 2027, with fireworks',
     summary: 'The first time anybody opens ATAM GO in 2027, fireworks fill the screen and sparks fly together into a big gold 2027.',
     changes: ['It plays once for each login, for about twelve seconds, then goes by itself. Any key, a click or the Skip button ends it sooner.', 'Some of the fireworks are T-shirts.', 'ATAM FLOW has the same greeting. Whichever you open first shows it, and the other does not repeat it on that device.', 'It is ready until the end of January, so anybody still on holiday gets it when they come back.', 'A slow computer gets fewer sparks, and anybody who asks their computer for less motion gets a still picture.'],
